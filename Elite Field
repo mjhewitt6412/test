@@ -1,0 +1,23 @@
+# Shortcut name and target URL
+$ShortcutName = "Elite Field"
+$TargetURL = "https://baycounty.imagetrendelite.com/Elite/Organizationbaycounty/RunForm/Login"
+
+# Get the current user's desktop path
+$DesktopPath = [Environment]::GetFolderPath("Desktop")
+
+# Define the full path for the shortcut file
+$ShortcutPath = Join-Path $DesktopPath "$ShortcutName.url"
+
+# Build the .url shortcut content
+$ShortcutContent = @"
+[InternetShortcut]
+URL=$TargetURL
+IconFile=%SystemRoot%\system32\SHELL32.dll
+IconIndex=220
+"@
+
+# Write the shortcut file to the desktop
+Set-Content -Path $ShortcutPath -Value $ShortcutContent -Encoding ASCII
+
+# Confirm success
+Write-Host "Shortcut created on desktop: $ShortcutPath"
